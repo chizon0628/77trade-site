@@ -1,0 +1,241 @@
+[
+ {
+  "case": "x_single_posts",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 9.8,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://x.com/historyinmemes/status/1790637656616943991",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://x.com/TheEllenShow/status/440322224407314432",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 3,
+     "url": "https://x.com/SpaceX/status/1928826217853235394",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 4,
+     "url": "https://x.com/NASA/status/1926003477777457278",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    }
+   ],
+   "files": [
+    "X/Historic Vids (@historyinmemes)/视频/2024-05-15_065740_1790637656616943991_01.mp4",
+    "X/NASA/视频/2025-05-23_195307_1926003477777457278_01.mp4",
+    "X/SpaceX/图片/2025-05-31_144940_1928826217853235394_01.jpg",
+    "X/SpaceX/图片/2025-05-31_144940_1928826217853235394_02.jpg",
+    "X/SpaceX/图片/2025-05-31_144940_1928826217853235394_03.jpg",
+    "X/SpaceX/图片/2025-05-31_144940_1928826217853235394_04.jpg",
+    "X/The Ellen Show (@TheEllenShow)/图片/2014-03-03_030613_440322224407314432_01.jpg"
+   ]
+  }
+ },
+ {
+  "case": "tiktok_single_posts",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 7.7,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://www.tiktok.com/@hankgreen1/video/7047596209028074758",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://www.tiktok.com/@tiktok/photo/7666214645006421278",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    }
+   ],
+   "files": [
+    "TikTok/Hank Green (@hankgreen1)/视频/2021-12-30_203242_7047596209028074758_01.mp4",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_01.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_02.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_03.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_04.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_05.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_06.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_07.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_08.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_09.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_10.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_11.jpg",
+    "TikTok/TikTok (@tiktok)/图片/2026-07-24_214821_7666214645006421278_12.jpg"
+   ]
+  }
+ },
+ {
+  "case": "tiktok_profile_30_download",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 285.4,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 30,
+     "error": null
+    }
+   ],
+   "media_files_verified": 36,
+   "kinds": {
+    "video": 29,
+    "image": 1
+   },
+   "bytes": 286562081
+  }
+ },
+ {
+  "case": "tiktok_profile_image_only_and_video_only",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 40.5,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 3,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 3,
+     "error": null
+    }
+   ],
+   "files": 30
+  }
+ },
+ {
+  "case": "tiktok_unlimited_then_stop_resume",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 142.6,
+  "info": {
+   "stopped_at": 301,
+   "resumed_total": 1501,
+   "full_total": 1501,
+   "extra_in_resumed": 0,
+   "full_status": "complete",
+   "pages": 83
+  }
+ },
+ {
+  "case": "mixed_platform_task",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 56.9,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://x.com/SpaceX/status/2053173499984818195",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://www.tiktok.com/@nasa",
+     "status": "complete",
+     "collected": 5,
+     "error": null
+    },
+    {
+     "task": 3,
+     "url": "https://x.com/SpaceX/status/1737864804956844168",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 4,
+     "url": "https://www.tiktok.com/@tiktok/photo/7704774145829063967",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    }
+   ],
+   "files": 19,
+   "verified": 19
+  }
+ },
+ {
+  "case": "download_pause_resume_live",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 11.1,
+  "info": {
+   "partial_bytes_at_pause": 2752512,
+   "verified": 1
+  }
+ },
+ {
+  "case": "network_outage_and_recovery",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 4.8,
+  "info": {
+   "down": "1 failed 0 网络连接失败（无法连接到平台（网络已断开或代理不可用）：ExtractorError: [tiktok:user] nasa: Unable to extract secondary user ID. If you are able to get the channel_id from a vi）",
+   "up": "1 complete 40 None"
+  }
+ },
+ {
+  "case": "network_cut_mid_run",
+  "run": "liveD",
+  "passed": true,
+  "problems": [],
+  "secs": 88.5,
+  "info": {
+   "collect": {
+    "cut_at": 71,
+    "during_outage": 71,
+    "final": 200,
+    "status": "complete",
+    "retry_logs": [
+     "网络连接失败（tiktok: Unable to download JSON metadata: HTTPSConnectionPool(host='www.tiktok.com', port=443): Read timed out. (read timeout=30.0) (caused by TransportError(\"HTTPSConnectionPool(host='www.tiktok.com'）；3 秒后第 1/5 次重试（从断点继续）"
+    ]
+   },
+   "download": {
+    "bytes_before_cut": 3145728,
+    "verified_files": 1,
+    "status": "done"
+   }
+  }
+ }
+]

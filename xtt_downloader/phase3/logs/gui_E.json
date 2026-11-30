@@ -1,0 +1,173 @@
+[
+ {
+  "case": "recognition_area",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 0.5,
+  "info": {
+   "label": "平台识别：X 作品 1 个，TikTok 主页 1 个，短链接（开始时自动解析） 1 个；<span style='color:#c0392b'>无法识别 1 个：https://youtube.com/watch?v=1</span>"
+  }
+ },
+ {
+  "case": "collect_mixed_batch_and_preview",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 6.7,
+  "info": {
+   "statuses": {
+    "1": "complete",
+    "2": "complete",
+    "3": "complete",
+    "4": "complete"
+   },
+   "rows": 33,
+   "covers": 32,
+   "first_row": [
+    null,
+    null,
+    "X",
+    "SpaceX",
+    "2026-05-09 18:01",
+    "",
+    "图集",
+    "3",
+    "",
+    "未下载",
+    "https://x.com/SpaceX/status/2053173499984818195"
+   ]
+  }
+ },
+ {
+  "case": "select_and_download_checked",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 27.6,
+  "info": {
+   "label_before": "已勾选 5 / 共 33 条",
+   "posts": 5,
+   "files_verified": 18
+  }
+ },
+ {
+  "case": "detail_per_image_selection_viewer_player",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 3.8,
+  "info": {
+   "downloaded_idx": [
+    2,
+    5
+   ],
+   "files": [
+    "2026-11-05_193855_7704774145829063967_02.jpg",
+    "2026-11-05_193855_7704774145829063967_05.jpg"
+   ],
+   "video": {
+    "duration_ms": 15557,
+    "position_ms": 534,
+    "status": "MediaStatus.BufferedMedia",
+    "error": ""
+   }
+  }
+ },
+ {
+  "case": "collect_pause_resume_stop_buttons",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 8.5,
+  "info": {
+   "paused_at": 58,
+   "stopped_at": 115
+  }
+ },
+ {
+  "case": "history_continue_and_view",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 96.6,
+  "info": {
+   "final_collected": 3152,
+   "status_text_before": "部分采集"
+  }
+ },
+ {
+  "case": "large_list_responsiveness",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 1.6,
+  "info": {
+   "rows": 3152,
+   "load_s": 0.47,
+   "worst_block_s": 0.022
+  }
+ },
+ {
+  "case": "downloads_page_controls",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 16.5,
+  "info": {
+   "paused_state": "下载状态：已暂停　并发数：3　保存到：/tmp/claude-0/-home-user-77trade-site/0c34f23f-6dde-5afe-a427-394d0ea65b53/scratchpad/xtt_phase3/E/dl",
+   "stats": "排队 0　下载中 0　已完成 10　失败 0　｜ 已保存文件 24 个，共 60.6 MB"
+  }
+ },
+ {
+  "case": "login_page_cookies_import_and_logout",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 0.2,
+  "info": {
+   "after_import": "✅ 已登录　凭证有效期至 2100-01-01　（非 Windows 环境：未加密）",
+   "after_logout": "❌ 未登录　（非 Windows 环境：未加密）"
+  }
+ },
+ {
+  "case": "login_window_opens_and_captures_cookies",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 1.5,
+  "info": {
+   "title": "Log in | TikTok",
+   "cookies_seen": [
+    "tt_csrf_token",
+    "ttwid"
+   ],
+   "state": "⏳ 尚未登录"
+  }
+ },
+ {
+  "case": "settings_save",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 0.2,
+  "info": {
+   "saved": {
+    "download_root": "/tmp/claude-0/-home-user-77trade-site/0c34f23f-6dde-5afe-a427-394d0ea65b53/scratchpad/xtt_phase3/E/dl2",
+    "workers": 2,
+    "prefer_h264": true,
+    "dedup_delete": true
+   }
+  }
+ },
+ {
+  "case": "context_menu_and_log",
+  "run": "E",
+  "passed": true,
+  "problems": [],
+  "secs": 0.1,
+  "info": {
+   "log_lines": 23
+  }
+ }
+]

@@ -207,6 +207,14 @@ class Engine:
         self.downloader.start()
         return n
 
+    def download_posts(self, platform, post_ids, mode: Mode = Mode.ALL, media_select=None):
+        n = self.downloader.enqueue(platform, post_ids, mode, media_select)
+        self.downloader.start()
+        return n
+
+    def active_tasks(self) -> list[int]:
+        return list(self._controls)
+
     def shutdown(self):
         for c in list(self._controls.values()):
             c.pause.set()

@@ -1,0 +1,80 @@
+[
+ {
+  "case": "network_outage_and_recovery",
+  "run": "try1b",
+  "passed": false,
+  "problems": [
+   "no network error reason shown: iktok:user] nasa: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \"tiktokuser:channel_id\" as the input URL (replacing `channel_）\n"
+  ],
+  "secs": 2.7,
+  "info": {
+   "down": "1 failed 0 未知错误（ExtractorError: [tiktok:user] nasa: Unable to extract secondary user ID. If you are able to get the channel_id from a video posted by this user, try using \"tiktokuser:channel_id\" as the input URL (replacing `channel_）",
+   "up": "1 complete 40 None"
+  }
+ },
+ {
+  "case": "tiktok_profile_image_only_and_video_only",
+  "run": "try1b",
+  "passed": true,
+  "problems": [],
+  "secs": 44.4,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 3,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 3,
+     "error": null
+    }
+   ],
+   "files": 30
+  }
+ },
+ {
+  "case": "tiktok_profile_30_download",
+  "run": "try1b",
+  "passed": true,
+  "problems": [],
+  "secs": 300.2,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://www.tiktok.com/@tiktok",
+     "status": "complete",
+     "collected": 30,
+     "error": null
+    }
+   ],
+   "media_files_verified": 36,
+   "kinds": {
+    "video": 29,
+    "image": 1
+   },
+   "bytes": 286562081
+  }
+ },
+ {
+  "case": "tiktok_unlimited_then_stop_resume",
+  "run": "try1b",
+  "passed": true,
+  "problems": [],
+  "secs": 133.1,
+  "info": {
+   "stopped_at": 301,
+   "resumed_total": 1501,
+   "full_total": 1501,
+   "extra_in_resumed": 0,
+   "full_status": "complete",
+   "pages": 83
+  }
+ }
+]

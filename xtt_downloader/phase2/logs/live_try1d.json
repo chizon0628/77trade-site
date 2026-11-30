@@ -1,0 +1,25 @@
+[
+ {
+  "case": "network_cut_mid_run",
+  "run": "try1d",
+  "passed": true,
+  "problems": [],
+  "secs": 89.5,
+  "info": {
+   "collect": {
+    "cut_at": 71,
+    "during_outage": 71,
+    "final": 200,
+    "status": "complete",
+    "retry_logs": [
+     "网络连接失败（tiktok: Unable to download JSON metadata: HTTPSConnectionPool(host='www.tiktok.com', port=443): Read timed out. (read timeout=30.0) (caused by TransportError(\"HTTPSConnectionPool(host='www.tiktok.com'）；3 秒后第 1/5 次重试（从断点继续）"
+    ]
+   },
+   "download": {
+    "bytes_before_cut": 4849664,
+    "verified_files": 1,
+    "status": "done"
+   }
+  }
+ }
+]

@@ -1,0 +1,9 @@
+[PASS] x_single_posts (9.3s) 
+[PASS] tiktok_single_posts (7.6s) 
+[PASS] tiktok_profile_30_download (311.0s) 
+[PASS] tiktok_profile_image_only_and_video_only (46.1s) 
+[FAIL] tiktok_unlimited_then_stop_resume (76.2s) 1157 posts in full listing missing from stop/resume listing
+[PASS] mixed_platform_task (63.2s) 
+[PASS] download_pause_resume_live (12.0s) 
+[PASS] network_outage_and_recovery (6.0s) 
+[PASS] network_cut_mid_run (90.9s) 

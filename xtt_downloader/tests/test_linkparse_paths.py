@@ -16,6 +16,7 @@ from xttdl.paths import author_folder_name, file_name, safe_name
     ("https://twitter.com/NASA/", Platform.X, "profile", "NASA", None),
     ("https://www.tiktok.com/@hankgreen1/video/7047596209028074758?lang=en", Platform.TIKTOK, "post", "hankgreen1", "7047596209028074758"),
     ("https://www.tiktok.com/@tiktok/photo/7704774145829063967", Platform.TIKTOK, "post", "tiktok", "7704774145829063967"),
+    ("https://www.tiktok.com/@/video/7502829297573432594?_r=1&u_code=x", Platform.TIKTOK, "post", None, "7502829297573432594"),
     ("https://m.tiktok.com/v/7047596209028074758.html", Platform.TIKTOK, "post", None, "7047596209028074758"),
     ("https://www.tiktok.com/@nasa", Platform.TIKTOK, "profile", "nasa", None),
     ("https://tiktok.com/@some.user_1/", Platform.TIKTOK, "profile", "some.user_1", None),

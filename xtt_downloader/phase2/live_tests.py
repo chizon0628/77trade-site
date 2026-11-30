@@ -288,6 +288,31 @@ def network_outage_and_recovery():
     return probs, {"down": a.stdout.strip()[-300:], "up": b.stdout.strip()[-300:]}
 
 
+@case
+def short_links():
+    """Real share short-links: t.co → X post, vt.tiktok.com → TikTok post;
+    an expired TikTok short-link must give a clear reason."""
+    eng, d = new_engine("short")
+    res = eng.add_links("https://t.co/7FnDsSmCb2 https://t.co/PX9ZiJYYro "
+                        "https://vt.tiktok.com/ZSh5waekc/ https://vt.tiktok.com/ZSFY1qTcf/", Mode.ALL)
+    ids = [r["task_id"] for r in res if "task_id" in r]
+    errs = [r for r in res if "error" in r]
+    for tid in ids:
+        eng.wait_task(tid, 600)
+        eng.download_task(tid)
+    eng.downloader.wait_idle(900)
+    probs, n = independent_check(eng, ids)
+    if len(ids) != 3:
+        probs.append(f"expected 3 recognised links, got {len(ids)}: {res}")
+    if len(errs) != 1 or "失效" not in errs[0]["error"]:
+        probs.append(f"expired link not reported clearly: {errs}")
+    plats = sorted(eng.db.task(t)["platform"] for t in ids)
+    if plats != ["tiktok", "x", "x"]:
+        probs.append(f"platforms {plats}")
+    eng.shutdown()
+    return probs, {"tasks": summary(eng, ids), "errors": errs, "verified_files": n}
+
+
 class ToggleProxy:
     """Local CONNECT relay in front of the real upstream proxy.  cut() drops
     every open connection and refuses new ones = a real mid-run outage."""

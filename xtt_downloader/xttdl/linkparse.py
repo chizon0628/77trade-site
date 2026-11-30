@@ -82,11 +82,12 @@ def _parse_x(path: str) -> Target:
 
 
 def _parse_tt(path: str) -> Target:
-    m = re.match(rf"^/@({_HANDLE_TT})/(video|photo)/(\d+)", path)
+    # share short-links can resolve to "/@/video/ID" (no user name)
+    m = re.match(rf"^/@({_HANDLE_TT})?/(video|photo)/(\d+)", path)
     if m:
         h, _, pid = m.groups()
         # photo posts also open fine under /video/; keep the original form
-        return Target(Platform.TIKTOK, "post", f"https://www.tiktok.com/@{h}/{m.group(2)}/{pid}",
+        return Target(Platform.TIKTOK, "post", f"https://www.tiktok.com/@{h or '_'}/{m.group(2)}/{pid}",
                       handle=h, post_id=pid)
     m = re.match(r"^/(?:v|share/video)/(\d+)(?:\.html)?", path)
     if m:
@@ -122,7 +123,13 @@ def resolve_short(url: str, session=None, timeout: float = 15) -> Target:
         if loc.startswith("/"):
             loc = f"https://{host}{loc}"
         cur = loc
-    return parse(cur)
+    try:
+        return parse(cur)
+    except UnsupportedLink:
+        host, path, _ = _split(cur)
+        if host in TT_HOSTS | X_HOSTS and path in ("/", "/home", "/explore", "/login"):
+            raise UnsupportedLink(f"短链接已失效，或指向的作品已被删除：{url}") from None
+        raise UnsupportedLink(f"短链接指向的不是 X / TikTok 作品或主页：{cur}") from None
 
 
 def recognise(url: str, session=None) -> Target:

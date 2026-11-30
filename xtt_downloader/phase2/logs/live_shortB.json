@@ -1,0 +1,41 @@
+[
+ {
+  "case": "short_links",
+  "run": "shortB",
+  "passed": true,
+  "problems": [],
+  "secs": 10.0,
+  "info": {
+   "tasks": [
+    {
+     "task": 1,
+     "url": "https://x.com/NASA/status/1920567068446876025",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 2,
+     "url": "https://x.com/nasahqphoto/status/1951409290834510314",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    },
+    {
+     "task": 3,
+     "url": "https://www.tiktok.com/@_/video/7502829297573432594",
+     "status": "complete",
+     "collected": 1,
+     "error": null
+    }
+   ],
+   "errors": [
+    {
+     "url": "https://vt.tiktok.com/ZSFY1qTcf/",
+     "error": "无法识别的链接（短链接已失效，或指向的作品已被删除：https://vt.tiktok.com/ZSFY1qTcf/）"
+    }
+   ],
+   "verified_files": 6
+  }
+ }
+]

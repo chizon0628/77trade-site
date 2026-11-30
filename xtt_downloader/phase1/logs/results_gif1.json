@@ -1,0 +1,33 @@
+[
+ {
+  "case": "x_gif",
+  "run": "gif1",
+  "passed": true,
+  "problems": [],
+  "secs": 1.5,
+  "files": [
+   {
+    "path": "out/gif1/x_gif/1926003477777457278_1.mp4",
+    "kind": "video",
+    "bytes": 142642,
+    "sha256": "723943eb2522ac85027cc97788621cf9a79e618511dd95f05d27bdd5e6aa06f4",
+    "check": {
+     "ok": true,
+     "duration": 2.0,
+     "video_codec": "h264",
+     "width": 1280,
+     "height": 762,
+     "has_audio": false,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/gif1/x_gif https://x.com/NASA/status/1926003477777457278",
+   "rc": 0,
+   "secs": 1.4,
+   "stderr_tail": [],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/gif1/x_gif/1926003477777457278_1.mp4\n"
+  }
+ }
+]

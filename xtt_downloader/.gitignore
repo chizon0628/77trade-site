@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+# downloaded media from feasibility runs (≈300 MB) are not committed;
+# their sha256/size/resolution are recorded in phase1/logs/results_*.json
+phase1/out/

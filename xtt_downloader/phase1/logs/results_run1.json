@@ -1,0 +1,762 @@
+[
+ {
+  "case": "x_video_single",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 4.3,
+  "files": [
+   {
+    "path": "out/run1/x_video_single/1790637589910654976.mp4",
+    "kind": "video",
+    "bytes": 1406440,
+    "sha256": "d87efb8f3bb8e88e9a1d750bba8177bb647dca399a5b7730d847fce3e38b0501",
+    "check": {
+     "ok": true,
+     "duration": 15.557,
+     "video_codec": "h264",
+     "width": 728,
+     "height": 720,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --no-warnings --no-progress -f bv*+ba/b --merge-output-format mp4 -o /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_video_single/%(id)s.%(ext)s --print after_move:%(format_id)s|%(width)sx%(height)s|%(filepath)s https://x.com/historyinmemes/status/1790637656616943991",
+   "rc": 0,
+   "secs": 3.8,
+   "stderr_tail": [],
+   "stdout": "hls-716+hls-audio-128000-Audio|728x720|/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_video_single/1790637589910654976.mp4\n"
+  }
+ },
+ {
+  "case": "x_video_single_gdl",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 7.8,
+  "files": [
+   {
+    "path": "out/run1/x_video_single_gdl/1732824684683784516_1.mp4",
+    "kind": "video",
+    "bytes": 21193311,
+    "sha256": "093f402b3d6b63599c0efb7ca53aea05ac11eed4ea20cb77d850254c75cc5bc4",
+    "check": {
+     "ok": true,
+     "duration": 114.368,
+     "video_codec": "h264",
+     "width": 1920,
+     "height": 1080,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_video_single_gdl https://x.com/SpaceX/status/1732824684683784516",
+   "rc": 0,
+   "secs": 1.7,
+   "stderr_tail": [],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_video_single_gdl/1732824684683784516_1.mp4\n"
+  }
+ },
+ {
+  "case": "x_image_single",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 1.6,
+  "files": [
+   {
+    "path": "out/run1/x_image_single/440322224407314432_1.jpg",
+    "kind": "image",
+    "bytes": 218553,
+    "sha256": "d697c38255054750c46d86af1df00cd89b8766af6e0c3d0b853e9de698f4a859",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1920,
+     "height": 1080
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_image_single https://x.com/TheEllenShow/status/440322224407314432",
+   "rc": 0,
+   "secs": 1.6,
+   "stderr_tail": [],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_image_single/440322224407314432_1.jpg\n"
+  }
+ },
+ {
+  "case": "x_multi_image_4",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 2.5,
+  "files": [
+   {
+    "path": "out/run1/x_multi_image_4/1928826217853235394_1.jpg",
+    "kind": "image",
+    "bytes": 1197582,
+    "sha256": "541111e754740ed26e7dd3fb32d84d50d9329d88025677f3716a02d3f2dd355a",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1876,
+     "height": 1055
+    }
+   },
+   {
+    "path": "out/run1/x_multi_image_4/1928826217853235394_2.jpg",
+    "kind": "image",
+    "bytes": 730006,
+    "sha256": "8d3b91b6f7da5e8b1d9a466c2c05db86fb683129da6eb19ebafd848b1b963499",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1920,
+     "height": 1080
+    }
+   },
+   {
+    "path": "out/run1/x_multi_image_4/1928826217853235394_3.jpg",
+    "kind": "image",
+    "bytes": 910525,
+    "sha256": "25d67f3dcba0206aa0545cb25b9e4d2ce621d4326f07dabed00e7f39ddb695a7",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1872,
+     "height": 1053
+    }
+   },
+   {
+    "path": "out/run1/x_multi_image_4/1928826217853235394_4.jpg",
+    "kind": "image",
+    "bytes": 994331,
+    "sha256": "d53b5ee3637d5421c46d9ff22265c0dc83955ec9ed0221cbf25243ff52090493",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1920
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_4 https://x.com/SpaceX/status/1928826217853235394",
+   "rc": 0,
+   "secs": 2.3,
+   "stderr_tail": [],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_4/1928826217853235394_1.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_4/1928826217853235394_2.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_4/1928826217853235394_3.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_4/1928826217853235394_4.jpg\n"
+  }
+ },
+ {
+  "case": "x_multi_image_3",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 2.6,
+  "files": [
+   {
+    "path": "out/run1/x_multi_image_3/2053173499984818195_1.jpg",
+    "kind": "image",
+    "bytes": 1371283,
+    "sha256": "d3000000743464cd3c8f1943a7ff4594521e1efd6d7c9d24c902aa569613ace3",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 2560,
+     "height": 3840
+    }
+   },
+   {
+    "path": "out/run1/x_multi_image_3/2053173499984818195_2.jpg",
+    "kind": "image",
+    "bytes": 764090,
+    "sha256": "4effa566e282af2a51f862b72330905254c24b44f5ec44535952c46a0966be59",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 3840,
+     "height": 2157
+    }
+   },
+   {
+    "path": "out/run1/x_multi_image_3/2053173499984818195_3.jpg",
+    "kind": "image",
+    "bytes": 709868,
+    "sha256": "6c032424192cdd2105b901de95e9949e785b7782d4e7d2c17c8d53be561636d5",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 2162,
+     "height": 3840
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_3 https://x.com/SpaceX/status/2053173499984818195",
+   "rc": 0,
+   "secs": 2.3,
+   "stderr_tail": [],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_3/2053173499984818195_1.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_3/2053173499984818195_2.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_multi_image_3/2053173499984818195_3.jpg\n"
+  }
+ },
+ {
+  "case": "x_batch_mixed",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 4.2,
+  "files": [
+   {
+    "path": "out/run1/x_batch_mixed/1737864804956844168_1.jpg",
+    "kind": "image",
+    "bytes": 2416369,
+    "sha256": "0dbce592fbddee727a60777eab4b5ddad2510526ad556aaa7a90525c47dbd92b",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 3527,
+     "height": 1984
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/1737864804956844168_2.jpg",
+    "kind": "image",
+    "bytes": 2609987,
+    "sha256": "0c96fa7ecf899e0bdcb657e61407e50ad36767146aecf96e123a12d2685c4b94",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 3193,
+     "height": 1796
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/1737864804956844168_3.jpg",
+    "kind": "image",
+    "bytes": 978622,
+    "sha256": "4fd00fb0a6c557108c8adfdf074575143da929f970b64e0fef3dadf23d19e61d",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 2732,
+     "height": 4096
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/1737864804956844168_4.jpg",
+    "kind": "image",
+    "bytes": 3234611,
+    "sha256": "8d7b6f09070fb3929197b1a2e26e751c070e594035b558e923e68702921cffec",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 2193,
+     "height": 3290
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/1926003477777457278_1.mp4",
+    "kind": "video",
+    "bytes": 142642,
+    "sha256": "723943eb2522ac85027cc97788621cf9a79e618511dd95f05d27bdd5e6aa06f4",
+    "check": {
+     "ok": true,
+     "duration": 2.0,
+     "video_codec": "h264",
+     "width": 1280,
+     "height": 762,
+     "has_audio": false,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/2036891140109328423_1.jpg",
+    "kind": "image",
+    "bytes": 466830,
+    "sha256": "2b94edf209be00bd65c30ea9862a431ca053a67cd4451c24b9434bc895ebfd92",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1200,
+     "height": 1769
+    }
+   },
+   {
+    "path": "out/run1/x_batch_mixed/266031293945503744_1.jpg",
+    "kind": "image",
+    "bytes": 50860,
+    "sha256": "c25fe2490194f57b1bb317618541257c0c3d28c3ee3150d5aa30631c85d1e527",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 800,
+     "height": 532
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed https://x.com/SpaceX/status/1737864804956844168 https://x.com/NASA/status/1926003477777457278 https://x.com/NASAMars/status/2036891140109328423 https://x.com/BarackObama/status/266031293945503744",
+   "rc": 0,
+   "secs": 3.1,
+   "stderr_tail": [
+    "[1/4] https://x.com/SpaceX/status/1737864804956844168",
+    "[2/4] https://x.com/NASA/status/1926003477777457278",
+    "[3/4] https://x.com/NASAMars/status/2036891140109328423",
+    "[4/4] https://x.com/BarackObama/status/266031293945503744"
+   ],
+   "stdout": "/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/1737864804956844168_1.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/1737864804956844168_2.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/1737864804956844168_3.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/1737864804956844168_4.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/1926003477777457278_1.mp4\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/2036891140109328423_1.jpg\n/home/user/77trade-site/xtt_downloader/phase1/out/run1/x_batch_mixed/266031293945503744_1.jpg\n"
+  }
+ },
+ {
+  "case": "x_profile_anonymous",
+  "run": "run1",
+  "passed": false,
+  "problems": [
+   "profile timeline requires login (AuthRequired)"
+  ],
+  "secs": 1.1,
+  "files": [],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl -s --range 1-5 https://x.com/NASA/media",
+   "rc": 16,
+   "secs": 1.1,
+   "stderr_tail": [
+    "[twitter][error] AuthRequired: authenticated cookies needed to access this timeline"
+   ],
+   "stdout": ""
+  }
+ },
+ {
+  "case": "tt_video_single",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 3.0,
+  "files": [
+   {
+    "path": "out/run1/tt_video_single/7047596209028074758.mp4",
+    "kind": "video",
+    "bytes": 1790611,
+    "sha256": "c3352e4c1ebe4f7b5898121137caa23b616c341ec47c9f224a3c798bfc550f7e",
+    "check": {
+     "ok": true,
+     "duration": 21.268,
+     "video_codec": "hevc",
+     "width": 576,
+     "height": 1024,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --no-warnings --no-progress -f bv*+ba/b --merge-output-format mp4 -o /home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_video_single/%(id)s.%(ext)s --print after_move:%(format_id)s|%(width)sx%(height)s|%(filepath)s https://www.tiktok.com/@hankgreen1/video/7047596209028074758",
+   "rc": 0,
+   "secs": 1.9,
+   "stderr_tail": [],
+   "stdout": "bytevc1_540p_668450-1|576x1024|/home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_video_single/7047596209028074758.mp4\n"
+  }
+ },
+ {
+  "case": "tt_video_single_2",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 4.1,
+  "files": [
+   {
+    "path": "out/run1/tt_video_single_2/7710449624397450509.mp4",
+    "kind": "video",
+    "bytes": 2774289,
+    "sha256": "44abdaf4710ec24902bd7f69fc6708b5b2ba8be014c97d33a3c54d8aa804e696",
+    "check": {
+     "ok": true,
+     "duration": 50.027,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --no-warnings --no-progress -f bv*+ba/b --merge-output-format mp4 -o /home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_video_single_2/%(id)s.%(ext)s --print after_move:%(format_id)s|%(width)sx%(height)s|%(filepath)s https://www.tiktok.com/@nasa/video/7710449624397450509",
+   "rc": 0,
+   "secs": 2.1,
+   "stderr_tail": [],
+   "stdout": "bytevc1_720p_443646-1|720x1280|/home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_video_single_2/7710449624397450509.mp4\n"
+  }
+ },
+ {
+  "case": "tt_photo_carousel_7",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 3.7,
+  "files": [
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_01 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [b9e1576ffe1442489ed68ce3f056173b].jpg",
+    "kind": "image",
+    "bytes": 262191,
+    "sha256": "b92c3a06e8c03f026ddcbacf52272354bf112f98fb294dc52736418c86fb61f4",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_02 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [f9e5689f42944649ae24f631f01e0d75].jpg",
+    "kind": "image",
+    "bytes": 452937,
+    "sha256": "ad04779f52dddaa076e08b6fee3c576fce5b43f1fe696d705851fe4c8d21d300",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_03 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [9ed50814131d4b15b824b7a4b8d4882d].jpg",
+    "kind": "image",
+    "bytes": 408085,
+    "sha256": "797c83dc91a44a2a8cf40ad1e63bc1a41ec629793b45c6db92e7edca943bc868",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_04 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [417f48f311ed469b96d8aad63c326b85].jpg",
+    "kind": "image",
+    "bytes": 652920,
+    "sha256": "4adb57b54e9bd12d7e7408c8bf86532ef7b18c22852b42dee691e74ed549ef40",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_05 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [bfdca512254e405da2b9e3091370fb7c].jpg",
+    "kind": "image",
+    "bytes": 401277,
+    "sha256": "a27fbbb61528caaeab3e6b5b80809c3bf397fd535581ca3f258a172098ce2636",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_06 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [b0e7798d99554849bd5298e617b3476b].jpg",
+    "kind": "image",
+    "bytes": 133152,
+    "sha256": "f4355810b2a9a6ff3b6c28ba35df29ccbf1ac91b6f675f44fd243ad785f447ed",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_7/7704774145829063967_07 All your favorite characters started somewhere. Tour the original art with us LIVE at the Lucas Museum, 11_9 at 5:30pm PT. @Lucas Museum of Narrative  [93c5453e2410433183f9d748322e8ade].jpg",
+    "kind": "image",
+    "bytes": 72770,
+    "sha256": "bea174f808ec902284e15050671a3290feca70e7698886cd6af1e1d18c841825",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1078,
+     "height": 1918
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_photo_carousel_7 -o audio=false https://www.tiktok.com/@tiktok/photo/7704774145829063967",
+   "rc": 0,
+   "secs": 3.6,
+   "stderr_tail": []
+  }
+ },
+ {
+  "case": "tt_photo_carousel_b",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 5.5,
+  "files": [
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_01 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [b27f773af3eb4aeabeaf589d56ac953c].jpg",
+    "kind": "image",
+    "bytes": 287575,
+    "sha256": "95a22dc35817b1fb00136f10cce428d717dc0661380fee0f6e0d3e9fafe4ee56",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_02 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [1db4a262a899427c9e32afaeccab1d31].jpg",
+    "kind": "image",
+    "bytes": 333769,
+    "sha256": "240607ccba0041653ae2583ede9d3a07d1c7fd94f02f226201be940fb40f4923",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_03 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [3fcb3fb63b8d4d088673a250e4f50c29].jpg",
+    "kind": "image",
+    "bytes": 355193,
+    "sha256": "463ba0154c2ffe1e63ed8fdb76de888188102fdada43c0db78151901f027137a",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_04 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [9c64060bcc1b43a2a57af9b9a0707334].jpg",
+    "kind": "image",
+    "bytes": 307579,
+    "sha256": "74b0a93b50ce63271137719eef2889884b0ba3615f51085e26cc071bd7bdc1eb",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_05 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [798235f8ddca43789ffe9391b36433ba].jpg",
+    "kind": "image",
+    "bytes": 288241,
+    "sha256": "2d29e9c7a4e4aa97f491ce8d33475f17f0fd846284847f1a027b186040f89e7d",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_06 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [f3ebd44e38104cfa8e591be2511bcdba].jpg",
+    "kind": "image",
+    "bytes": 351638,
+    "sha256": "c7bb4ff87d6b59026429a64ec7328187367468c0df5d2398c00d7d161857eab5",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_07 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [08d287a364ce4964a5c190bbd4d32e0f].jpg",
+    "kind": "image",
+    "bytes": 335056,
+    "sha256": "259c16b401795a26e38a02ae794e0d3bd1f76d29bbf97374d04912ba8ef50479",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_08 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [d1a4cd42bbda4828809cd69251fa7676].jpg",
+    "kind": "image",
+    "bytes": 319669,
+    "sha256": "304c6135898c20b51aad2665ad9fa3314efc27ab6d1d9b3741c0bb3b71cc9752",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_09 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [ca203bf28e4346f1ad0f23f38cf8961e].jpg",
+    "kind": "image",
+    "bytes": 318405,
+    "sha256": "10af3cebb1abf55610c847ea13ba2e492605d1fc81fd6eec024bfb1cbfb1b370",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_10 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [e159eab17ebe44b6be87aca48c8017f3].jpg",
+    "kind": "image",
+    "bytes": 308257,
+    "sha256": "ff1cf5baf6741cdb2770ffa6ea74d5c54cf5d52f007523ca8d57b73ab353bc1d",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_11 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [9b0533a18cb34fca83bf5f343d4ab04f].jpg",
+    "kind": "image",
+    "bytes": 391541,
+    "sha256": "1159661f9265be7ab9aa21e640f50a2c82ac9de0de22056088c7eb2528be01b1",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   },
+   {
+    "path": "out/run1/tt_photo_carousel_b/7666214645006421278_12 for 39 days, the For You Feed made the whole world feel like next door🏆⚽ [3ec766be0a614e31b44b86ac14043b63].jpg",
+    "kind": "image",
+    "bytes": 339621,
+    "sha256": "54302bf893dc630075520cc00cc52ca6e44a0f49bcfd2dd1e7f13d08157fac72",
+    "check": {
+     "ok": true,
+     "format": "JPEG",
+     "width": 1080,
+     "height": 1450
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl --no-part -D /home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_photo_carousel_b -o audio=false https://www.tiktok.com/@tiktok/photo/7666214645006421278",
+   "rc": 0,
+   "secs": 5.4,
+   "stderr_tail": []
+  }
+ },
+ {
+  "case": "tt_profile_paging",
+  "run": "run1",
+  "passed": false,
+  "problems": [
+   "expected 120 ids, got 70"
+  ],
+  "secs": 3.8,
+  "files": [],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --flat-playlist --print id --playlist-end 120 --no-warnings https://www.tiktok.com/@nasa",
+   "rc": 0,
+   "secs": 3.8,
+   "stderr_tail": [],
+   "stdout": "70 ids, 70 unique"
+  }
+ },
+ {
+  "case": "tt_batch_profile",
+  "run": "run1",
+  "passed": true,
+  "problems": [],
+  "secs": 38.5,
+  "files": [
+   {
+    "path": "out/run1/tt_batch_profile/7707774305056083213.mp4",
+    "kind": "video",
+    "bytes": 12780787,
+    "sha256": "8b531665af06695e948ef96a4a364b545efc9fd6a84d8ae39624c6ca1a3f8e51",
+    "check": {
+     "ok": true,
+     "duration": 146.495,
+     "video_codec": "hevc",
+     "width": 1080,
+     "height": 1920,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run1/tt_batch_profile/7708867568920038669.mp4",
+    "kind": "video",
+    "bytes": 2191041,
+    "sha256": "ee8c39d52a5e112348bb240c1b5a01d3ea2e252872dc0d82dd964c6d619bbcd9",
+    "check": {
+     "ok": true,
+     "duration": 63.553,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run1/tt_batch_profile/7709957996436131086.mp4",
+    "kind": "video",
+    "bytes": 11970673,
+    "sha256": "8f5c24cc7e071bab3582223a6b984644c37893d4795666919670642587341b69",
+    "check": {
+     "ok": true,
+     "duration": 177.763,
+     "video_codec": "hevc",
+     "width": 1080,
+     "height": 1920,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run1/tt_batch_profile/7710369465740872974.mp4",
+    "kind": "video",
+    "bytes": 3826040,
+    "sha256": "b6dfb3c308d686dab0366b78128eaf7288aeb845b2e44717c93e79e4ff575359",
+    "check": {
+     "ok": true,
+     "duration": 100.635,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run1/tt_batch_profile/7710449624397450509.mp4",
+    "kind": "video",
+    "bytes": 2774289,
+    "sha256": "44abdaf4710ec24902bd7f69fc6708b5b2ba8be014c97d33a3c54d8aa804e696",
+    "check": {
+     "ok": true,
+     "duration": 50.027,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --no-warnings --no-progress -f bv*+ba/b --playlist-end 5 -o /home/user/77trade-site/xtt_downloader/phase1/out/run1/tt_batch_profile/%(id)s.%(ext)s https://www.tiktok.com/@nasa",
+   "rc": 0,
+   "secs": 6.7,
+   "stderr_tail": []
+  }
+ }
+]

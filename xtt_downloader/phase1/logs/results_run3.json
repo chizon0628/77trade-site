@@ -1,0 +1,117 @@
+[
+ {
+  "case": "tt_batch_profile",
+  "run": "run3",
+  "passed": false,
+  "problems": [
+   "tool exited with code 1: [download] Got error: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')). Giving up after 10 retries",
+   "unmerged intermediate file(s): out/run3/tt_batch_profile/7707774305056083213.fbytevc1_1080p_722442-1.mp4"
+  ],
+  "secs": 40.2,
+  "files": [
+   {
+    "path": "out/run3/tt_batch_profile/7707774305056083213.fbytevc1_1080p_722442-1.mp4",
+    "kind": "video",
+    "bytes": 10335530,
+    "sha256": "c113235315c89cb8891012013ec5e381d7a206b22e700c1de0bc5a78f18d61ca",
+    "check": {
+     "ok": true,
+     "duration": 146.467,
+     "video_codec": "hevc",
+     "width": 1080,
+     "height": 1920,
+     "has_audio": false,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run3/tt_batch_profile/7708867568920038669.mp4",
+    "kind": "video",
+    "bytes": 2191041,
+    "sha256": "ee8c39d52a5e112348bb240c1b5a01d3ea2e252872dc0d82dd964c6d619bbcd9",
+    "check": {
+     "ok": true,
+     "duration": 63.553,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run3/tt_batch_profile/7709957996436131086.mp4",
+    "kind": "video",
+    "bytes": 11970673,
+    "sha256": "8f5c24cc7e071bab3582223a6b984644c37893d4795666919670642587341b69",
+    "check": {
+     "ok": true,
+     "duration": 177.763,
+     "video_codec": "hevc",
+     "width": 1080,
+     "height": 1920,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run3/tt_batch_profile/7710369465740872974.mp4",
+    "kind": "video",
+    "bytes": 3826040,
+    "sha256": "b6dfb3c308d686dab0366b78128eaf7288aeb845b2e44717c93e79e4ff575359",
+    "check": {
+     "ok": true,
+     "duration": 100.635,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   },
+   {
+    "path": "out/run3/tt_batch_profile/7710449624397450509.mp4",
+    "kind": "video",
+    "bytes": 2774289,
+    "sha256": "44abdaf4710ec24902bd7f69fc6708b5b2ba8be014c97d33a3c54d8aa804e696",
+    "check": {
+     "ok": true,
+     "duration": 50.027,
+     "video_codec": "hevc",
+     "width": 720,
+     "height": 1280,
+     "has_audio": true,
+     "decode_errors": null
+    }
+   }
+  ],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/yt-dlp --no-warnings --no-progress -f bv*+ba/b --playlist-end 5 -o /home/user/77trade-site/xtt_downloader/phase1/out/run3/tt_batch_profile/%(id)s.%(ext)s https://www.tiktok.com/@nasa",
+   "rc": 1,
+   "secs": 8.5,
+   "stderr_tail": [
+    "ERROR: ",
+    "[download] Got error: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')). Giving up after 10 retries"
+   ]
+  }
+ },
+ {
+  "case": "x_profile_anonymous",
+  "run": "run3",
+  "passed": false,
+  "problems": [
+   "profile timeline requires login (AuthRequired)"
+  ],
+  "secs": 1.1,
+  "files": [],
+  "tool": {
+   "cmd": "/home/user/77trade-site/xtt_downloader/.venv/bin/gallery-dl -s --range 1-5 https://x.com/NASA/media",
+   "rc": 16,
+   "secs": 1.1,
+   "stderr_tail": [
+    "[twitter][error] AuthRequired: authenticated cookies needed to access this timeline"
+   ],
+   "stdout": ""
+  }
+ }
+]

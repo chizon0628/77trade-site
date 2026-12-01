@@ -1,4 +1,4 @@
-; Inno Setup script — X & TikTok 批量下载助手 V1.0.0
+﻿; Inno Setup script — X & TikTok 批量下载助手 V1.0.0
 ; Per-user install (no administrator rights, no system-wide changes).
 ; Build:  ISCC.exe /DSourceDir=..\dist\XTTDownloader packaging\installer.iss
 
@@ -32,7 +32,12 @@ MinVersion=10.0
 CloseApplications=yes
 
 [Languages]
+#if FileExists(CompilerPath + "Languages\ChineseSimplified.isl")
 Name: "chs"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+#else
+; translation from the Inno Setup project (jrsoftware/issrc), fetched by the build
+Name: "chs"; MessagesFile: "ChineseSimplified.isl"
+#endif
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加快捷方式："

@@ -93,8 +93,15 @@ jobs:
             if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
           } else { $iscc = (Get-Command iscc).Source }
           if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
-          & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss
-          if ($LASTEXITCODE -ne 0) { echo "::error title=inno setup::ISCC failed ($LASTEXITCODE)"; exit 1 }
+          $isl = Join-Path (Split-Path $iscc) "Languages\ChineseSimplified.isl"
+          if (-not (Test-Path $isl)) {
+            Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile packaging/ChineseSimplified.isl
+            echo "::notice title=inno lang::ChineseSimplified.isl fetched from jrsoftware/issrc"
+          }
+          & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss 2>&1 | Tee-Object iscc.txt
+          if ($LASTEXITCODE -ne 0) {
+            $e = (Get-Content iscc.txt | Select-Object -Last 6) -join " / "
+            echo "::error title=inno setup::ISCC failed ($LASTEXITCODE): $e"; exit 1 }
           $f = Get-ChildItem installer_out/*.exe | Select-Object -First 1
           echo "::notice title=installer::$($f.Name) $('{0:N1} MB' -f ($f.Length / 1MB)) sha256=$((Get-FileHash $f.FullName).Hash.ToLower())"
 

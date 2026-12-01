@@ -88,22 +88,34 @@ jobs:
 
       - name: Build installer (Inno Setup)
         run: |
-          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
-            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-            if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
-          } else { $iscc = (Get-Command iscc).Source }
-          if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
-          $isl = Join-Path (Split-Path $iscc) "Languages\ChineseSimplified.isl"
-          if (-not (Test-Path $isl)) {
-            Invoke-WebRequest "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" -OutFile packaging/ChineseSimplified.isl
-            echo "::notice title=inno lang::ChineseSimplified.isl fetched from jrsoftware/issrc"
-          }
-          & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss 2>&1 | Tee-Object iscc.txt
-          if ($LASTEXITCODE -ne 0) {
-            $e = (Get-Content iscc.txt | Select-Object -Last 6) -join " / "
-            echo "::error title=inno setup::ISCC failed ($LASTEXITCODE): $e"; exit 1 }
-          $f = Get-ChildItem installer_out/*.exe | Select-Object -First 1
-          echo "::notice title=installer::$($f.Name) $('{0:N1} MB' -f ($f.Length / 1MB)) sha256=$((Get-FileHash $f.FullName).Hash.ToLower())"
+          try {
+            $iscc = $null
+            $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+            if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+            if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+            if (-not (Test-Path $iscc)) { throw "ISCC.exe not found" }
+            $langdir = Join-Path (Split-Path $iscc) "Languages"
+            $langs = (Get-ChildItem $langdir -Filter *.isl | ForEach-Object Name) -join ","
+            $ver = (Get-Item $iscc).VersionInfo.ProductVersion
+            echo "::notice title=inno::ISCC $ver at $iscc; languages: $langs"
+            if (-not (Test-Path (Join-Path $langdir "ChineseSimplified.isl"))) {
+              $ok = $false
+              foreach ($u in @(
+                "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl",
+                "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl",
+                "https://raw.githubusercontent.com/jrsoftware/issrc/is-6_7_1/Files/Languages/Unofficial/ChineseSimplified.isl")) {
+                try { Invoke-WebRequest $u -OutFile packaging/ChineseSimplified.isl; $ok = $true; echo "::notice title=inno lang::fetched $u"; break } catch { echo "not at $u" }
+              }
+              if (-not $ok) { throw "ChineseSimplified.isl not available" }
+            }
+            & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss 2>&1 | Tee-Object iscc.txt
+            if ($LASTEXITCODE -ne 0) {
+              $e = (Get-Content iscc.txt | Where-Object { $_ -match 'Error|error|Line' } | Select-Object -Last 6) -join " / "
+              throw "ISCC failed ($LASTEXITCODE): $e" }
+            $f = Get-ChildItem installer_out/*.exe | Select-Object -First 1
+            echo "::notice title=installer::$($f.Name) $('{0:N1} MB' -f ($f.Length / 1MB)) sha256=$((Get-FileHash $f.FullName).Hash.ToLower())"
+          } catch { echo "::error title=inno setup::$($_.Exception.Message)"; exit 1 }
 
       - name: Install silently, self-test the installed app, uninstall
         run: |

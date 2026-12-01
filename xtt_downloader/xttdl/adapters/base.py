@@ -132,7 +132,7 @@ def map_error(e: BaseException) -> XttError:
     if any(h in low for h in _NET_HINTS) or name in ("ConnectionError", "Timeout", "URLError",
                                                        "TransportError", "SSLError"):
         return NetworkError(msg[:200])
-    err = XttError(f"{name}: {msg[:200]}")
+    err = XttError(f"{name}: {msg[:400]}")
     return err
 
 

@@ -258,7 +258,10 @@ class Downloader:
                 raise
             except Exception as e:  # noqa: BLE001
                 err = classify(e, platform) if platform else map_error(e)
-                if not err.retryable or attempt >= len(self.retry_delays):
+                # an unrecognised error (e.g. a CDN refusing an expired video URL)
+                # gets ONE more attempt; each attempt resolves a fresh URL
+                unknown_once = type(err) is XttError and attempt == 0
+                if not (err.retryable or unknown_once) or attempt >= len(self.retry_delays):
                     raise err from e
                 d = self.retry_delays[attempt]
                 self.db.log("warning", "download", f"{what}失败：{err}；{d} 秒后重试")

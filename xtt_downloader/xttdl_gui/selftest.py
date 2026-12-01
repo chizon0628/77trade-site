@@ -127,7 +127,7 @@ def run(out_path: str) -> int:
                 info[tk["target_url"]] = {"task": tk["status"], "error": tk["error"]}
                 bad.append(tk["target_url"])
         state["dl"] = info
-        assert not bad, f"failed: {bad} → {json.dumps(info, ensure_ascii=False)[:600]}"
+        assert not bad, "failed: " + " | ".join(f"{u} → {info[u].get('error')}" for u in bad)
         return info
     check("real_downloads", downloads)
 

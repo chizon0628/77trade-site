@@ -37,14 +37,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          function Get-WithRetry($url, $out) {
+            for ($i = 1; $i -le 4; $i++) {
+              try { Invoke-WebRequest $url -OutFile $out; return } catch {
+                if ($i -eq 4) { throw }; echo "download attempt $i failed: $($_.Exception.Message)"; Start-Sleep (10 * $i) }
+            }
+          }
           try {
             $rel = Invoke-RestMethod -Headers @{Authorization = "Bearer $env:GH_TOKEN"} "https://api.github.com/repos/BtbN/FFmpeg-Builds/releases/tags/latest"
             $asset = $rel.assets | Where-Object { $_.name -match '^ffmpeg-n\d+\.\d+-latest-win64-lgpl-\d+\.\d+\.zip$' } | Sort-Object name -Descending | Select-Object -First 1
             if (-not $asset) { throw "no win64 lgpl release asset found: $($rel.assets.name -join ', ')" }
             $name = $asset.name -replace '\.zip$',''
             $sums = ($rel.assets | Where-Object name -eq "checksums.sha256").browser_download_url
-            Invoke-WebRequest $asset.browser_download_url -OutFile ff.zip
-            Invoke-WebRequest $sums -OutFile ff.sha256
+            Get-WithRetry $asset.browser_download_url ff.zip
+            Get-WithRetry $sums ff.sha256
             $expected = (Select-String -Path ff.sha256 -Pattern ([regex]::Escape($asset.name))).Line.Split(" ")[0]
             $actual = (Get-FileHash ff.zip -Algorithm SHA256).Hash.ToLower()
             if ($expected -ne $actual) { throw "ffmpeg checksum mismatch: $expected vs $actual" }

@@ -54,7 +54,7 @@ def test_basic_layout_and_verify(env):
     pid = env.add_post("100", [("image", "/a.jpg"), ("image", "/b.jpg"), ("video", "/v.mp4")])
     run(env.dl(), env.db, [pid])
     fs = files(env.root)
-    rel = sorted(str(p.relative_to(env.root)) for p in fs)
+    rel = sorted(p.relative_to(env.root).as_posix() for p in fs)
     assert rel == ["X/SpaceX/图片/" + Path(rel[0]).name, "X/SpaceX/图片/" + Path(rel[1]).name,
                    "X/SpaceX/视频/" + Path(rel[2]).name]
     assert rel[0].endswith("_100_01.jpg") and rel[2].endswith("_100_03.mp4")

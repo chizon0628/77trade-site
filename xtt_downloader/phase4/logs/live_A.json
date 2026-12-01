@@ -1,0 +1,78 @@
+[
+ {
+  "case": "limit_100_collect_and_download",
+  "run": "A",
+  "passed": true,
+  "problems": [],
+  "secs": 952.5,
+  "info": {
+   "collected": 100,
+   "files_verified": 100,
+   "bytes": 793075657,
+   "refetched_bytes": 0
+  }
+ },
+ {
+  "case": "limit_300_collect",
+  "run": "A",
+  "passed": true,
+  "problems": [],
+  "secs": 21.1,
+  "info": {
+   "collected": 300,
+   "pages": 23
+  }
+ },
+ {
+  "case": "incremental_update",
+  "run": "A",
+  "passed": true,
+  "problems": [],
+  "secs": 6.9,
+  "info": {
+   "total": 70,
+   "pages_first_run": 5,
+   "pages_incremental_run": -2
+  }
+ },
+ {
+  "case": "crash_recovery",
+  "run": "A",
+  "passed": true,
+  "problems": [],
+  "secs": 323.5,
+  "info": {
+   "recovered": {
+    "tasks": 1,
+    "posts": 0,
+    "media": 0
+   },
+   "collect": {
+    "killed_at": 201,
+    "final": 1502,
+    "status": "complete"
+   },
+   "recovered_2": {
+    "tasks": 0,
+    "posts": 1,
+    "media": 1
+   },
+   "download": {
+    "partial_bytes_at_kill": 1047552,
+    "verified": 1
+   }
+  }
+ },
+ {
+  "case": "login_invalid_handling",
+  "run": "A",
+  "passed": true,
+  "problems": [],
+  "secs": 1.5,
+  "info": {
+   "x_status": "failed",
+   "x_error": "需要登录：未登录或登录已失效，请在“登录管理”中重新登录（'Could not authenticate you'）",
+   "tiktok": "complete"
+  }
+ }
+]

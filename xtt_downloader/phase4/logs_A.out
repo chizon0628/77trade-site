@@ -1,0 +1,5 @@
+[PASS] limit_100_collect_and_download (952.5s) 
+[PASS] limit_300_collect (21.1s) 
+[PASS] incremental_update (6.9s) 
+[PASS] crash_recovery (323.5s) 
+[PASS] login_invalid_handling (1.5s) 

@@ -88,7 +88,9 @@ jobs:
           } else { $iscc = (Get-Command iscc).Source }
           if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
           & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss
-          Get-ChildItem installer_out
+          if ($LASTEXITCODE -ne 0) { echo "::error title=inno setup::ISCC failed ($LASTEXITCODE)"; exit 1 }
+          $f = Get-ChildItem installer_out/*.exe | Select-Object -First 1
+          echo "::notice title=installer::$($f.Name) $('{0:N1} MB' -f ($f.Length / 1MB)) sha256=$((Get-FileHash $f.FullName).Hash.ToLower())"
 
       - name: Install silently, self-test the installed app, uninstall
         run: |

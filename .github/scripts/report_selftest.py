@@ -4,6 +4,8 @@ import json
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 path, label = sys.argv[1], sys.argv[2]
 p = Path(path)
 if not p.exists():

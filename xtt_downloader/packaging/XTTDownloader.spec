@@ -21,6 +21,25 @@ a = Analysis(
               "PySide6.QtQuick3D", "PySide6.QtBluetooth", "PySide6.QtSensors", "PySide6.QtSerialPort"],
     noarchive=False,
 )
+# --- trim parts of Qt the program never uses (size) -------------------------
+def _keep(dest):
+    d = dest.replace("\\", "/")
+    if d.startswith("PySide6/qml/"):
+        return False                       # QML modules: the UI is pure widgets
+    if d.startswith("PySide6/translations/"):
+        name = d.rsplit("/", 1)[-1]
+        if name.endswith(".qm"):
+            return "zh_CN" in name
+        if d.startswith("PySide6/translations/qtwebengine_locales/"):
+            return name in ("zh-CN.pak", "en-US.pak")
+    return True
+
+
+a.datas = [x for x in a.datas if _keep(x[0])]
+a.binaries = [x for x in a.binaries if _keep(x[0]) and not any(
+    n in x[0] for n in ("Qt6Designer", "Qt6Quick3D", "Qt63D", "Qt6Charts", "Qt6DataVisualization",
+                        "Qt6Bluetooth", "Qt6Sensors", "Qt6SerialPort", "opengl32sw"))]
+
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="XTTDownloader", console=False,
           icon=R("xttdl_gui", "icon.ico"), version=R("packaging", "version_info.txt"))

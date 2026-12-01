@@ -53,7 +53,8 @@ def main(argv=None):
     if "--selftest" in argv:
         from .selftest import run
         i = argv.index("--selftest")
-        return run(argv[i + 1] if len(argv) > i + 1 else "selftest.json")
+        return run(argv[i + 1] if len(argv) > i + 1 else "selftest.json",
+                   argv[i + 2] if len(argv) > i + 2 else "A")
     from PySide6.QtCore import QLockFile, Qt
     from PySide6.QtGui import QFont, QIcon
     from PySide6.QtWidgets import QApplication, QMessageBox

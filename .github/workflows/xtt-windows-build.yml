@@ -126,7 +126,7 @@ jobs:
           $lnk = Get-ChildItem "$env:USERPROFILE\Desktop","$env:PUBLIC\Desktop" -Filter "*.lnk" -ErrorAction SilentlyContinue | Where-Object Name -like "*TikTok*"
           if (-not $lnk) { throw "desktop shortcut missing" }
           echo "::notice title=install::installed to $app; desktop shortcut: $($lnk.Name)"
-          Start-Process $app -ArgumentList "--selftest", "$PWD\results\installed_selftest.json" -Wait
+          Start-Process $app -ArgumentList "--selftest", "$PWD\results\installed_selftest.json", "B" -Wait
           python ../.github/scripts/report_selftest.py results/installed_selftest.json "installed app"
           # normal start: the window must come up and keep running
           $proc = Start-Process $app -PassThru

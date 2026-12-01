@@ -70,3 +70,10 @@ def test_error_mapping():
     assert isinstance(map_error(Exception("HTTP Error 429: Too Many Requests")), RateLimited)
     assert isinstance(map_error(Exception("HTTP Error 404: Not Found")), NotFound)
     assert isinstance(map_error(Exception("HTTP Error 502: Bad Gateway")), NetworkError)
+
+
+def test_tiktok_unexpected_page_is_rate_limit():
+    from xttdl.adapters.base import map_error
+    from xttdl.models import RateLimited
+    e = map_error(Exception("ERROR: [TikTok] 7047596209028074758: Unexpected response from webpage request"))
+    assert isinstance(e, RateLimited) and e.retryable

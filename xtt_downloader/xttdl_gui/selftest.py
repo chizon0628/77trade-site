@@ -20,7 +20,7 @@ import traceback
 from pathlib import Path
 
 
-def run(out_path: str) -> int:
+def run(out_path: str, variant: str = "A") -> int:
     out = Path(out_path).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     res = {"platform": platform.platform(), "python": sys.version, "frozen": bool(getattr(sys, "frozen", False)),
@@ -102,10 +102,17 @@ def run(out_path: str) -> int:
 
     def downloads():
         from xttdl.models import Mode
-        urls = ["https://x.com/SpaceX/status/2053173499984818195",          # 3 images
-                "https://x.com/historyinmemes/status/1790637656616943991",  # video
-                "https://www.tiktok.com/@tiktok/photo/7704774145829063967",  # 7 images
-                "https://www.tiktok.com/@hankgreen1/video/7047596209028074758"]  # HEVC video
+        # two sample sets, so two self-tests in a row do not re-fetch the same posts
+        urls = ({"A": ["https://x.com/SpaceX/status/2053173499984818195",          # 3 images
+                       "https://x.com/historyinmemes/status/1790637656616943991",  # video
+                       "https://www.tiktok.com/@tiktok/photo/7704774145829063967",  # 7 images
+                       "https://www.tiktok.com/@hankgreen1/video/7047596209028074758"],  # HEVC video
+                 "B": ["https://x.com/SpaceX/status/1928826217853235394",          # 4 images
+                       "https://x.com/SpaceX/status/1732824684683784516",          # 1080p video
+                       "https://www.tiktok.com/@tiktok/photo/7666214645006421278",  # 12 images
+                       "https://www.tiktok.com/@nasa/video/7710449624397450509"]}  # HEVC video
+                [variant])
+        res["sample_set"] = variant
         r = eng.add_links("\n".join(urls), Mode.ALL)
         ids = [x["task_id"] for x in r if "task_id" in x]
         for t in ids:

@@ -121,6 +121,9 @@ def map_error(e: BaseException) -> XttError:
         return VerificationRequired(msg[:200])
     if status == 429 or "rate limit" in low or "too many requests" in low:
         return RateLimited(msg[:200])
+    if "unexpected response from webpage request" in low:
+        # TikTok served a non-standard page (anti-bot / verification wall)
+        return RateLimited("TikTok 返回了异常页面，可能是访问过于频繁或要求验证，请稍后再试")
     if name == "NotFoundError" or status == 404 or "not found" in low or "no longer available" in low \
             or "'unavailable'" in low or "has been deleted" in low:
         return NotFound(msg[:200])

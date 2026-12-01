@@ -1,0 +1,39 @@
+[
+ {
+  "case": "login_invalid_handling",
+  "run": "try1",
+  "passed": false,
+  "problems": [
+   "X: failed 无权访问：私密内容、地区限制或平台拒绝（403 Forbidden ()）"
+  ],
+  "secs": 5.7,
+  "info": {
+   "x_status": "failed",
+   "x_error": "无权访问：私密内容、地区限制或平台拒绝（403 Forbidden ()）",
+   "tiktok": "complete"
+  }
+ },
+ {
+  "case": "incremental_update",
+  "run": "try1",
+  "passed": true,
+  "problems": [],
+  "secs": 6.0,
+  "info": {
+   "total": 70,
+   "pages_first_run": 5,
+   "pages_incremental_run": -2
+  }
+ },
+ {
+  "case": "limit_300_collect",
+  "run": "try1",
+  "passed": true,
+  "problems": [],
+  "secs": 22.6,
+  "info": {
+   "collected": 300,
+   "pages": 23
+  }
+ }
+]

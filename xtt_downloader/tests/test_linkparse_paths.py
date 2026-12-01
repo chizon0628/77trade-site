@@ -60,3 +60,13 @@ def test_safe_names():
     assert author_folder_name("😀 名字/斜杠", "h") == "😀 名字_斜杠 (@h)"
     n = file_name(0, "123", 2, "JPEG")
     assert n.endswith("_123_02.jpeg")
+
+
+def test_error_mapping():
+    from xttdl.adapters.base import map_error
+    from xttdl.models import AuthRequired, NotFound, RateLimited, NetworkError
+    assert isinstance(map_error(Exception("'Could not authenticate you'")), AuthRequired)
+    assert isinstance(map_error(Exception("AuthRequired: authenticated cookies needed")), AuthRequired)
+    assert isinstance(map_error(Exception("HTTP Error 429: Too Many Requests")), RateLimited)
+    assert isinstance(map_error(Exception("HTTP Error 404: Not Found")), NotFound)
+    assert isinstance(map_error(Exception("HTTP Error 502: Bad Gateway")), NetworkError)

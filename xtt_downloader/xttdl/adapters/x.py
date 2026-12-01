@@ -104,10 +104,18 @@ class XAdapter(Adapter):
         except GeneratorExit:
             raise
         except Exception as e:  # noqa: BLE001
-            raise map_error(e) from e
+            raise self._auth_aware(map_error(e)) from e
         finally:
             if bridge:
                 lg.removeHandler(bridge)
+
+    def _auth_aware(self, err):
+        """With saved cookies, X answers an expired / revoked login with 403."""
+        from ..models import AuthRequired, Forbidden
+        if isinstance(err, Forbidden) and self.cookie_provider():
+            return AuthRequired("X 拒绝了当前登录凭证（403），登录可能已失效，请重新登录；"
+                                "若是受保护账号，需要已关注才能查看")
+        return err
 
     # ------------------------------------------------------------ API
     def iter_posts(self, target: Target, state: CollectState) -> Iterator[PostRec]:

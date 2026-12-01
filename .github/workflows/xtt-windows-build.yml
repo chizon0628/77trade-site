@@ -1,0 +1,107 @@
+name: XTT Windows build & test
+
+on:
+  push:
+    branches: ["claude/x-tiktok-batch-downloader-8qlpyw"]
+    paths: ["xtt_downloader/**", ".github/workflows/xtt-windows-build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: xtt_downloader
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt "PySide6==6.12.0" "pyinstaller==6.21.0"
+
+      - name: Download ffmpeg (BtbN official build, checksum verified)
+        run: |
+          $base = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest"
+          $name = "ffmpeg-n7.1-latest-win64-lgpl-7.1"
+          Invoke-WebRequest "$base/$name.zip" -OutFile ff.zip
+          Invoke-WebRequest "$base/checksums.sha256" -OutFile ff.sha256
+          $expected = (Select-String -Path ff.sha256 -Pattern "$name.zip").Line.Split(" ")[0]
+          $actual = (Get-FileHash ff.zip -Algorithm SHA256).Hash.ToLower()
+          if ($expected -ne $actual) { throw "ffmpeg checksum mismatch: $expected vs $actual" }
+          Expand-Archive ff.zip -DestinationPath ffx
+          New-Item -ItemType Directory build_ffmpeg | Out-Null
+          Copy-Item "ffx/$name/bin/ffmpeg.exe","ffx/$name/bin/ffprobe.exe" build_ffmpeg/
+          Copy-Item "ffx/$name/LICENSE.txt" build_ffmpeg/
+          & build_ffmpeg/ffmpeg.exe -version | Select-Object -First 1
+          echo "::notice title=ffmpeg::$name sha256=$actual"
+
+      - name: Offline tests on Windows
+        run: |
+          $env:PATH = "$PWD\build_ffmpeg;$env:PATH"
+          python -m pytest -q tests -p no:cacheprovider 2>&1 | Tee-Object pytest.txt
+          $last = Get-Content pytest.txt | Select-Object -Last 1
+          echo "::notice title=pytest (Windows)::$last"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Build exe (PyInstaller)
+        run: pyinstaller --noconfirm --clean packaging/XTTDownloader.spec
+
+      - name: Self-test of the packaged exe
+        run: |
+          New-Item -ItemType Directory results -Force | Out-Null
+          $p = Start-Process -FilePath dist/XTTDownloader/XTTDownloader.exe -ArgumentList "--selftest", "$PWD\results\dist_selftest.json" -Wait -PassThru
+          python ../.github/scripts/report_selftest.py results/dist_selftest.json "packaged exe"
+
+      - name: Build installer (Inno Setup)
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+            if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          } else { $iscc = (Get-Command iscc).Source }
+          if (-not (Test-Path $iscc)) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DSourceDir=$PWD\dist\XTTDownloader" packaging/installer.iss
+          Get-ChildItem installer_out
+
+      - name: Install silently, self-test the installed app, uninstall
+        run: |
+          $setup = (Get-ChildItem installer_out/*.exe)[0].FullName
+          Start-Process $setup -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/CURRENTUSER","/TASKS=desktopicon","/NORESTART" -Wait
+          $app = "$env:LOCALAPPDATA\Programs\XTTDownloader\XTTDownloader.exe"
+          if (-not (Test-Path $app)) { throw "installed exe missing" }
+          $lnk = Get-ChildItem "$env:USERPROFILE\Desktop","$env:PUBLIC\Desktop" -Filter "*.lnk" -ErrorAction SilentlyContinue | Where-Object Name -like "*TikTok*"
+          if (-not $lnk) { throw "desktop shortcut missing" }
+          echo "::notice title=install::installed to $app; desktop shortcut: $($lnk.Name)"
+          Start-Process $app -ArgumentList "--selftest", "$PWD\results\installed_selftest.json" -Wait
+          python ../.github/scripts/report_selftest.py results/installed_selftest.json "installed app"
+          # normal start: the window must come up and keep running
+          $proc = Start-Process $app -PassThru
+          Start-Sleep 15
+          if ($proc.HasExited) { throw "app exited right after start (code $($proc.ExitCode))" }
+          echo "::notice title=launch::installed app started normally and stayed running (pid $($proc.Id))"
+          Stop-Process -Id $proc.Id -Force
+          Start-Sleep 3
+          $uninst = Get-ChildItem "$env:LOCALAPPDATA\Programs\XTTDownloader\unins*.exe" | Select-Object -First 1
+          Start-Process $uninst.FullName -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep 5
+          if (Test-Path $app) { throw "uninstall left the exe behind" }
+          $data = Test-Path "$env:LOCALAPPDATA\XTTDownloader"
+          echo "::notice title=uninstall::program removed; user data folder kept=$data"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: XTTDownloader-Windows
+          path: |
+            xtt_downloader/installer_out/*.exe
+            xtt_downloader/results/
+          retention-days: 30

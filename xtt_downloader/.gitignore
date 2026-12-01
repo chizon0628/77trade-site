@@ -4,3 +4,11 @@ __pycache__/
 # their sha256/size/resolution are recorded in phase1/logs/results_*.json
 phase1/out/
 phase3/screenshots/
+build/
+dist/
+build_ffmpeg/
+installer_out/
+results/
+ffx/
+ff.zip
+ff.sha256

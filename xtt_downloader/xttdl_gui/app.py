@@ -49,6 +49,11 @@ def setup_logging(data_dir):
 
 
 def main(argv=None):
+    argv = list(argv if argv is not None else sys.argv)
+    if "--selftest" in argv:
+        from .selftest import run
+        i = argv.index("--selftest")
+        return run(argv[i + 1] if len(argv) > i + 1 else "selftest.json")
     from PySide6.QtCore import QLockFile, Qt
     from PySide6.QtGui import QFont, QIcon
     from PySide6.QtWidgets import QApplication, QMessageBox
@@ -57,7 +62,7 @@ def main(argv=None):
     from xttdl.engine import Engine, default_data_dir
 
     os.environ.setdefault("QTWEBENGINE_CHROMIUM_FLAGS", "--disable-logging")
-    app = QApplication(argv if argv is not None else sys.argv)
+    app = QApplication(argv)
     app.setApplicationName(APP_NAME)
     app.setStyle("Fusion")
     if sys.platform == "win32":

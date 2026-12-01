@@ -1,0 +1,14 @@
+[
+ {
+  "case": "login_invalid_handling",
+  "run": "try3",
+  "passed": true,
+  "problems": [],
+  "secs": 1.5,
+  "info": {
+   "x_status": "failed",
+   "x_error": "需要登录：未登录或登录已失效，请在“登录管理”中重新登录（'Could not authenticate you'）",
+   "tiktok": "complete"
+  }
+ }
+]

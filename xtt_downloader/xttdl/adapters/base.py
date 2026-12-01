@@ -113,7 +113,9 @@ def map_error(e: BaseException) -> XttError:
     if not status and m:
         status = int(next(g for g in m.groups() if g))
     if name in ("AuthRequired", "AuthenticationError") or "login" in low and "required" in low \
-            or "log in" in low or "authenticated cookies" in low:
+            or "log in" in low or "authenticated cookies" in low \
+            or "could not authenticate" in low or "bad authentication" in low \
+            or "invalid or expired token" in low or "session expired" in low:
         return AuthRequired(msg[:200])
     if name == "ChallengeError" or "captcha" in low or "verify" in low and "human" in low:
         return VerificationRequired(msg[:200])

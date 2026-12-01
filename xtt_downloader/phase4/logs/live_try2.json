@@ -1,0 +1,16 @@
+[
+ {
+  "case": "login_invalid_handling",
+  "run": "try2",
+  "passed": false,
+  "problems": [
+   "X: failed 未知错误（AbortExtraction: 'Could not authenticate you'）"
+  ],
+  "secs": 1.8,
+  "info": {
+   "x_status": "failed",
+   "x_error": "未知错误（AbortExtraction: 'Could not authenticate you'）",
+   "tiktok": "complete"
+  }
+ }
+]
